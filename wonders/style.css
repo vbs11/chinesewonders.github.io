@@ -68,7 +68,7 @@ a { color: inherit; }
 .main-nav a,
 .site-footer > a:last-child {
     color: #64716b;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 600;
     text-decoration: none;
 }
@@ -89,7 +89,7 @@ a { color: inherit; }
     border-radius: 3px;
     color: #fff;
     background: var(--green);
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 700;
     text-decoration: none;
     transition: background 160ms ease, transform 160ms ease;
@@ -120,7 +120,7 @@ a { color: inherit; }
 .eyebrow {
     margin: 0 0 16px;
     color: #8a7959;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: .17em;
     text-transform: uppercase;
@@ -154,7 +154,7 @@ a { color: inherit; }
     max-width: 490px;
     margin: 19px 0 24px;
     color: rgba(255,255,255,.78);
-    font-size: 13px;
+    font-size: 15px;
     line-height: 1.8;
 }
 
@@ -195,7 +195,7 @@ a { color: inherit; }
     right: -25px;
     bottom: 25px;
     color: rgba(255,255,255,.68);
-    font-size: 8px;
+    font-size: 10px;
     letter-spacing: .16em;
     line-height: 1.7;
 }
@@ -205,7 +205,7 @@ a { color: inherit; }
     right: clamp(25px, 6vw, 88px);
     bottom: 24px;
     color: rgba(255,255,255,.64);
-    font-size: 9px;
+    font-size: 11px;
     letter-spacing: .1em;
     text-transform: uppercase;
 }
@@ -236,7 +236,7 @@ a { color: inherit; }
     max-width: 290px;
     margin: 0 0 3px;
     color: var(--muted);
-    font-size: 11px;
+    font-size: 13px;
     line-height: 1.7;
 }
 
@@ -271,7 +271,7 @@ a { color: inherit; }
     outline: none;
     color: var(--ink);
     background: transparent;
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .search-box:focus-within { border-color: #83998c; box-shadow: 0 0 0 2px rgba(53,90,77,.08); }
@@ -285,7 +285,7 @@ a { color: inherit; }
     border-radius: 2px;
     color: #657169;
     background: transparent;
-    font-size: 9px;
+    font-size: 11px;
     cursor: pointer;
 }
 
@@ -295,7 +295,7 @@ a { color: inherit; }
 .result-count {
     margin: 17px 0 12px;
     color: #87918a;
-    font-size: 9px;
+    font-size: 11px;
 }
 
 .region-grid {
@@ -345,7 +345,7 @@ a { color: inherit; }
 
 .region-type {
     color: #758279;
-    font-size: 8px;
+    font-size: 10px;
     font-weight: 700;
     letter-spacing: .1em;
     text-transform: uppercase;
@@ -365,7 +365,7 @@ a { color: inherit; }
     max-width: 250px;
     margin: 0;
     color: #7a857e;
-    font-size: 9px;
+    font-size: 11px;
     line-height: 1.6;
 }
 
@@ -375,7 +375,7 @@ a { color: inherit; }
     justify-content: space-between;
     margin-top: 15px;
     color: var(--green);
-    font-size: 9px;
+    font-size: 11px;
     font-weight: 700;
 }
 
@@ -413,7 +413,7 @@ a { color: inherit; }
 .travel-note p {
     margin: 0;
     color: #717c74;
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.7;
 }
 
@@ -431,7 +431,7 @@ a { color: inherit; }
 
 .site-footer .brand { font-size: 13px; }
 .site-footer .brand-mark { width: 27px; height: 27px; font-size: 13px; }
-.site-footer p { margin: 0; color: #89938c; font-size: 9px; }
+.site-footer p { margin: 0; color: #89938c; font-size: 11px; }
 
 .visually-hidden {
     position: absolute;
@@ -497,7 +497,7 @@ a { color: inherit; }
 }
 
 .detail-copy { position: relative; z-index: 1; max-width: 700px; }
-.breadcrumbs { margin: 0 0 18px; color: rgba(255,255,255,.68); font-size: 9px; }
+.breadcrumbs { margin: 0 0 18px; color: rgba(255,255,255,.68); font-size: 11px; }
 .breadcrumbs a { color: inherit; text-decoration: none; }
 .breadcrumbs a:hover { color: #fff; }
 
@@ -505,7 +505,7 @@ a { color: inherit; }
     display: inline-block;
     margin-bottom: 13px;
     color: #e0c999;
-    font-size: 9px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: .15em;
     text-transform: uppercase;
@@ -524,7 +524,7 @@ a { color: inherit; }
     max-width: 590px;
     margin: 16px 0 0;
     color: rgba(255,255,255,.8);
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.8;
 }
 
@@ -550,7 +550,7 @@ a { color: inherit; }
     bottom: 13px;
     margin: 0;
     color: rgba(255,255,255,.85);
-    font-size: 8px;
+    font-size: 10px;
     text-align: right;
     text-shadow: 0 1px 5px rgba(0,0,0,.65);
 }
@@ -597,7 +597,7 @@ a { color: inherit; }
 .detail-intro p:last-child {
     margin: 0;
     color: var(--muted);
-    font-size: 11px;
+    font-size: 13px;
     line-height: 1.8;
 }
 
@@ -636,7 +636,7 @@ a { color: inherit; }
 .highlight-card p {
     margin: 0;
     color: var(--muted);
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.75;
 }
 
@@ -660,13 +660,13 @@ a { color: inherit; }
 .visit-card h3 {
     margin: 0 0 9px;
     color: var(--green);
-    font-size: 11px;
+    font-size: 13px;
 }
 
 .visit-card p {
     margin: 0;
     color: #68756d;
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.8;
 }
 
@@ -690,19 +690,19 @@ a { color: inherit; }
     background: #f3eddf;
 }
 
-.local-tip p { margin: 0; color: #707b73; font-size: 10px; line-height: 1.75; }
+.local-tip p { margin: 0; color: #707b73; font-size: 12px; line-height: 1.75; }
 .local-tip strong { color: var(--ink); }
 
 .detail-disclaimer {
     margin: 20px 0 0;
     color: #8c958e;
-    font-size: 9px;
+    font-size: 11px;
     line-height: 1.7;
 }
 
 .detail-footer { background: var(--paper); }
 .detail-footer .footer-nav { display: flex; gap: 18px; }
-.detail-footer .footer-nav a { color: var(--green); font-size: 10px; text-decoration: none; }
+.detail-footer .footer-nav a { color: var(--green); font-size: 12px; text-decoration: none; }
 .detail-footer .footer-nav a:hover { text-decoration: underline; }
 
 .loading { padding: 80px 24px; color: var(--muted); text-align: center; }
@@ -765,7 +765,7 @@ a { color: inherit; }
     .travel-note { margin: 0 20px 55px; padding: 18px; align-items: flex-start; }
     .detail-header .main-nav { justify-content: initial; }
     .detail-hero { grid-template-columns: 1fr; min-height: 430px; padding: 40px 23px 78px; }
-    .banner-credit { right: 22px; bottom: 13px; left: 22px; font-size: 7px; text-align: left; }
+    .banner-credit { right: 22px; bottom: 13px; left: 22px; font-size: 9px; text-align: left; }
     .detail-emblem { position: absolute; right: 15px; bottom: -70px; width: 155px; height: 155px; font-size: 45px; opacity: .25; }
     .detail-content { padding: 52px 22px 60px; }
     .detail-intro { grid-template-columns: 1fr; gap: 12px; margin-bottom: 25px; }

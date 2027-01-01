@@ -81,7 +81,7 @@ button {
 .main-nav a,
 .site-footer > a:last-child {
     color: #64716b;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
     text-decoration: none;
     transition: color 160ms ease;
@@ -104,7 +104,7 @@ button {
     border-radius: 3px;
     color: #fff;
     background: var(--green);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 700;
     text-decoration: none;
     transition: background 160ms ease, transform 160ms ease;
@@ -166,7 +166,7 @@ button {
 .eyebrow {
     margin: 0 0 18px;
     color: #73877b;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: .19em;
     text-transform: uppercase;
@@ -198,7 +198,7 @@ button {
     max-width: 440px;
     margin: 24px 0 29px;
     color: rgba(255,255,255,.82);
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.8;
 }
 
@@ -218,7 +218,7 @@ button {
     align-items: center;
     gap: 9px;
     color: rgba(255,255,255,.85);
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: .04em;
 }
 
@@ -297,7 +297,7 @@ button {
     max-width: 510px;
     margin: 0 0 18px;
     color: var(--muted);
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.9;
 }
 
@@ -306,7 +306,7 @@ button {
     align-items: center;
     gap: 11px;
     color: var(--green);
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
     text-decoration: none;
 }
@@ -345,7 +345,7 @@ button {
     max-width: 300px;
     margin: 0 0 3px;
     color: var(--muted);
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.75;
 }
 
@@ -396,7 +396,7 @@ button {
     top: 18px;
     left: 18px;
     color: rgba(255,255,255,.86);
-    font-size: 8px;
+    font-size: 10px;
     font-weight: 700;
     letter-spacing: .14em;
 }
@@ -429,7 +429,7 @@ button {
 .destination-info small {
     margin-top: 5px;
     color: rgba(255,255,255,.78);
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .round-arrow {
@@ -452,7 +452,7 @@ button {
 .image-note {
     margin: 12px 0 0;
     color: #929a92;
-    font-size: 9px;
+    font-size: 11px;
     text-align: right;
 }
 
@@ -484,7 +484,7 @@ button {
     bottom: 20px;
     left: 22px;
     color: #fff;
-    font-size: 9px;
+    font-size: 11px;
     letter-spacing: .12em;
     text-transform: uppercase;
     text-shadow: 0 1px 5px rgba(0,0,0,.5);
@@ -506,7 +506,7 @@ button {
     max-width: 430px;
     margin: 20px 0 22px;
     color: var(--muted);
-    font-size: 13px;
+    font-size: 15px;
     line-height: 1.85;
 }
 
@@ -532,7 +532,7 @@ button {
 
 .experience-stats span {
     color: #8b948e;
-    font-size: 9px;
+    font-size: 11px;
 }
 
 .travel-guide {
@@ -591,14 +591,14 @@ button {
     max-width: 300px;
     margin: 0;
     color: var(--muted);
-    font-size: 11px;
+    font-size: 13px;
     line-height: 1.8;
 }
 
 .guide-disclaimer {
     margin: 17px 0 0;
     color: #87918a;
-    font-size: 9px;
+    font-size: 11px;
     line-height: 1.6;
 }
 
@@ -660,7 +660,7 @@ button {
 .site-footer p {
     margin: 0;
     color: #89938c;
-    font-size: 10px;
+    font-size: 12px;
 }
 
 @keyframes rise-in {
@@ -799,14 +799,14 @@ button {
 
     .hero-description {
         max-width: 360px;
-        font-size: 13px;
+        font-size: 15px;
     }
 
     .hero-location {
         right: auto;
         bottom: 25px;
         left: 24px;
-        font-size: 9px;
+        font-size: 11px;
     }
 
     .section-wrap {
@@ -855,7 +855,7 @@ button {
     .destination-number {
         top: 12px;
         left: 12px;
-        font-size: 7px;
+        font-size: 9px;
     }
 
     .destination-info {
@@ -870,7 +870,7 @@ button {
     }
 
     .destination-info small {
-        font-size: 8px;
+        font-size: 10px;
     }
 
     .round-arrow {
