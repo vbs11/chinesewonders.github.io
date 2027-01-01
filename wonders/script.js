@@ -300,8 +300,8 @@ const regions = [
         tip: "Tianjin makes an easy short city break, but older districts are best explored on foot. Wear comfortable shoes and leave time for the riverfront after visiting the historic lanes."
     },
     {
-        slug: "tibet", name: "Tibet Autonomous Region", nativeName: "西藏", type: "Autonomous region",
-        overview: "The Tibet Autonomous Region is a high-altitude plateau of sacred sites, mountain horizons, and communities with distinct languages and traditions.",
+        slug: "tibet", name: "Tibet", nativeName: "西藏", type: "Autonomous region",
+        overview: "Tibet is a high-altitude plateau of sacred sites, mountain horizons, and communities with distinct languages and traditions.",
         highlights: [
             ["Lhasa and the Potala Palace", "The region's historic center includes the Potala Palace, Jokhang Temple, and Barkhor area. Respect worshippers and follow visitor rules."],
             ["Yamdrok Lake", "A high-altitude lake southwest of Lhasa, reached by a mountain road with designated viewpoints."],
@@ -384,7 +384,7 @@ const regions = [
         tip: "Wear comfortable shoes for the hilly lanes and historic paving. Be considerate at active temples, and confirm entry requirements and transport schedules before traveling."
     },
     {
-        slug: "ningxia", name: "Ningxia Hui Autonomous Region", nativeName: "宁夏", type: "Autonomous region",
+        slug: "ningxia", name: "Ningxia", nativeName: "宁夏", type: "Autonomous region",
         overview: "Ningxia's Yellow River corridor, Helan Mountains, desert landscapes, and Hui cultural heritage create a compact but varied northwest itinerary.",
         highlights: [
             ["Yinchuan", "The regional capital is a base for museums, mosques, markets, and historic sites around the Yellow River plain."],
@@ -396,7 +396,7 @@ const regions = [
         tip: "Desert sun and wind are strong. Bring sun protection, water, and a light layer, and use designated paths and operators for activities on dunes."
     },
     {
-        slug: "inner-mongolia", name: "Inner Mongolia Autonomous Region", nativeName: "内蒙古", type: "Autonomous region",
+        slug: "inner-mongolia", name: "Inner Mongolia", nativeName: "内蒙古", type: "Autonomous region",
         overview: "Inner Mongolia spans grasslands, deserts, forests, and historic cities, with long distances and distinct seasonal changes across its vast area.",
         highlights: [
             ["Hulunbuir grasslands", "Open pasture landscapes in the northeast, best experienced with a locally planned route and respect for working communities."],
