@@ -722,14 +722,14 @@ if (regionGrid) {
 
         app.innerHTML = `
             <header class="site-header detail-header">
-                <a class="brand" href="../homepage/index.html" aria-label="China Wonders homepage">
+                <a class="brand" href="../index.html" aria-label="China Wonders homepage">
                     <span class="brand-mark" aria-hidden="true">中</span>
                     <span>China<span class="brand-light">Wonders</span></span>
                 </a>
                 <nav class="main-nav" aria-label="Main navigation">
                     <a href="index.html">All regions</a>
-                    <a href="../homepage/index.html#wonders">Featured wonders</a>
-                    <a href="../homepage/index.html#guide">Travel guide</a>
+                    <a href="../index.html#wonders">Featured wonders</a>
+                    <a href="../index.html#guide">Travel guide</a>
                 </nav>
                 <button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false">
                     <span></span><span></span><span></span>
@@ -739,7 +739,7 @@ if (regionGrid) {
                 <section class="detail-hero">
                     <img class="detail-banner-image" src="${escapeHtml(bannerImage)}" alt="${escapeHtml(banner.title)} in ${escapeHtml(region.name)}" fetchpriority="high">
                     <div class="detail-copy">
-                        <p class="breadcrumbs"><a href="../homepage/index.html">Home</a> / <a href="index.html">All regions</a> / ${escapeHtml(region.name)}</p>
+                        <p class="breadcrumbs"><a href="../index.html">Home</a> / <a href="index.html">All regions</a> / ${escapeHtml(region.name)}</p>
                         <span class="detail-type">${escapeHtml(region.type)} · China</span>
                         <h1>${escapeHtml(region.name)}</h1>
                         <p class="detail-summary">${escapeHtml(region.overview)}</p>
@@ -784,7 +784,7 @@ if (regionGrid) {
                 </section>
             </main>
             <footer class="site-footer detail-footer">
-                <a class="brand" href="../homepage/index.html"><span class="brand-mark" aria-hidden="true">中</span><span>China<span class="brand-light">Wonders</span></span></a>
+                <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">中</span><span>China<span class="brand-light">Wonders</span></span></a>
                 <p>Discover thoughtfully. Travel respectfully.</p>
                 <div class="footer-nav">
                     <a href="${escapeHtml(previousRegion.slug)}.html">← ${escapeHtml(previousRegion.name)}</a>
