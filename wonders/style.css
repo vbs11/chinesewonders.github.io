@@ -608,16 +608,26 @@ a { color: inherit; }
 }
 
 .highlight-card {
-    min-height: 185px;
-    padding: 21px 20px;
+    min-height: 310px;
+    overflow: hidden;
+    padding: 0 20px 21px;
     border: 1px solid var(--line);
     background: #fff;
+}
+
+.highlight-image {
+    display: block;
+    width: calc(100% + 40px);
+    height: 155px;
+    margin: 0 -20px 18px;
+    object-fit: cover;
+    background: #e8e4dc;
 }
 
 .highlight-number { color: #a39270; font-family: Georgia, serif; font-size: 11px; }
 
 .highlight-card h3 {
-    margin: 23px 0 9px;
+    margin: 10px 0 9px;
     font-family: "Manrope", sans-serif;
     font-size: 15px;
     font-weight: 600;
@@ -760,8 +770,9 @@ a { color: inherit; }
     .detail-content { padding: 52px 22px 60px; }
     .detail-intro { grid-template-columns: 1fr; gap: 12px; margin-bottom: 25px; }
     .highlight-grid { grid-template-columns: 1fr; gap: 8px; }
-    .highlight-card { min-height: 0; padding: 16px; }
-    .highlight-card h3 { margin: 13px 0 6px; }
+    .highlight-card { min-height: 0; padding: 0 16px 16px; }
+    .highlight-image { width: calc(100% + 32px); height: 190px; margin: 0 -16px 14px; }
+    .highlight-card h3 { margin: 8px 0 6px; }
     .visit-section { grid-template-columns: 1fr; gap: 8px; margin-top: 32px; }
     .visit-heading { margin-bottom: 5px; }
     .site-footer { flex-wrap: wrap; padding: 18px; }

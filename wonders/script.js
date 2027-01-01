@@ -715,10 +715,51 @@ if (regionGrid) {
 
         const highlights = region.highlights.map(([name, description], index) => `
             <article class="highlight-card">
+                <img class="highlight-image"
+                    src="${escapeHtml(bannerImage)}"
+                    alt="${escapeHtml(name)}"
+                    data-attraction="${escapeHtml(name)}"
+                    loading="lazy">
                 <span class="highlight-number">${String(index + 1).padStart(2, "0")}</span>
                 <h3>${escapeHtml(name)}</h3>
                 <p>${escapeHtml(description)}</p>
             </article>`).join("");
+
+        const loadHighlightImages = () => {
+            document.querySelectorAll(".highlight-image").forEach((image) => {
+                const attraction = image.dataset.attraction;
+                if (!attraction) return;
+
+                const params = new URLSearchParams({
+                    action: "query",
+                    generator: "search",
+                    gsrsearch: `${attraction} China`,
+                    gsrnamespace: "6",
+                    gsrlimit: "1",
+                    prop: "imageinfo",
+                    iiprop: "url",
+                    iiurlwidth: "900",
+                    format: "json",
+                    origin: "*"
+                });
+
+                fetch(`https://commons.wikimedia.org/w/api.php?${params}`)
+                    .then((response) => {
+                        if (!response.ok) throw new Error("Image search failed");
+                        return response.json();
+                    })
+                    .then((data) => {
+                        const pages = data?.query?.pages;
+                        if (!pages) return;
+                        const match = Object.values(pages)[0];
+                        const thumbnail = match?.imageinfo?.[0]?.thumburl;
+                        if (thumbnail) image.src = thumbnail;
+                    })
+                    .catch(() => {
+                        image.src = bannerImage;
+                    });
+            });
+        };
 
         app.innerHTML = `
             <header class="site-header detail-header">
@@ -794,6 +835,7 @@ if (regionGrid) {
             </footer>`;
 
         attachMobileMenu();
+        loadHighlightImages();
     } else if (app) {
         app.innerHTML = '<main class="loading" role="status">This region guide could not be found. <a href="index.html">Browse all regions</a>.</main>';
     }
