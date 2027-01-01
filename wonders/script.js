@@ -715,48 +715,125 @@ if (regionGrid) {
 
         const highlights = region.highlights.map(([name, description], index) => `
             <article class="highlight-card">
-                <img class="highlight-image"
-                    src="${escapeHtml(bannerImage)}"
-                    alt="${escapeHtml(name)}"
-                    data-attraction="${escapeHtml(name)}"
-                    loading="lazy">
+                <div class="highlight-photo">
+                    <img class="highlight-image" alt="${escapeHtml(name)}" hidden loading="lazy">
+                    <span class="highlight-image-status" role="status">Finding a matching photo…</span>
+                </div>
                 <span class="highlight-number">${String(index + 1).padStart(2, "0")}</span>
                 <h3>${escapeHtml(name)}</h3>
                 <p>${escapeHtml(description)}</p>
+                <p class="highlight-credit" hidden></p>
             </article>`).join("");
 
         const loadHighlightImages = () => {
-            document.querySelectorAll(".highlight-image").forEach((image) => {
-                const attraction = image.dataset.attraction;
-                if (!attraction) return;
+            const queryOverrides = {
+                "chongqing:Central riverfront": "Hongya Cave Chongqing",
+                "beijing:Temple of Heaven and the hutongs": "Temple of Heaven Beijing"
+            };
+            const ignoredTitleWords = new Set([
+                "ancient", "area", "and", "at", "bay", "city", "center", "central", "historic",
+                "island", "lake", "mountain", "mountains", "near", "old", "of", "region", "the",
+                "town", "towns", "valley", "village", "waterfront", "china", "beijing", "chongqing"
+            ]);
+
+            document.querySelectorAll(".highlight-card").forEach((card, index) => {
+                const [attraction] = region.highlights[index];
+                const image = card.querySelector(".highlight-image");
+                const status = card.querySelector(".highlight-image-status");
+                const credit = card.querySelector(".highlight-credit");
+                const searchOverride = queryOverrides[`${region.slug}:${attraction}`];
+                const query = searchOverride || `${attraction} ${region.name} China`;
+                const regionWords = region.name.toLowerCase().split(/\s+/);
+                const attractionWords = ((searchOverride || attraction).normalize("NFKD").match(/[a-z0-9]+/gi) || [])
+                    .map((word) => word.toLowerCase())
+                    .filter((word) => word.length > 3
+                        && !ignoredTitleWords.has(word)
+                        && (!searchOverride || !regionWords.includes(word)));
 
                 const params = new URLSearchParams({
                     action: "query",
                     generator: "search",
-                    gsrsearch: `${attraction} China`,
+                    gsrsearch: query,
                     gsrnamespace: "6",
-                    gsrlimit: "1",
+                    gsrlimit: "5",
                     prop: "imageinfo",
-                    iiprop: "url",
+                    iiprop: "url|extmetadata",
                     iiurlwidth: "900",
                     format: "json",
                     origin: "*"
                 });
 
-                fetch(`https://commons.wikimedia.org/w/api.php?${params}`)
-                    .then((response) => {
-                        if (!response.ok) throw new Error("Image search failed");
-                        return response.json();
-                    })
+                const fetchImageResults = async (attempt = 0) => {
+                    const response = await fetch(`https://commons.wikimedia.org/w/api.php?${params}`);
+                    if (!response.ok) throw new Error(`Image search failed: ${response.status}`);
+                    const data = await response.json();
+                    if (data.error?.code === "cirrussearch-too-busy-error" && attempt < 2) {
+                        await new Promise((resolve) => setTimeout(resolve, 750 * (attempt + 1)));
+                        return fetchImageResults(attempt + 1);
+                    }
+                    if (data.error) throw new Error(data.error.info || "Image search failed");
+                    return data;
+                };
+
+                fetchImageResults()
                     .then((data) => {
                         const pages = data?.query?.pages;
-                        if (!pages) return;
-                        const match = Object.values(pages)[0];
-                        const thumbnail = match?.imageinfo?.[0]?.thumburl;
-                        if (thumbnail) image.src = thumbnail;
+                        const match = pages && Object.values(pages)
+                            .map((page) => {
+                                const title = page.title.normalize("NFKD").toLowerCase();
+                                const titleMatches = attractionWords.filter((word) => title.includes(word)).length;
+                                return { page, titleMatches };
+                            })
+                            .filter(({ titleMatches }) => titleMatches > 0)
+                            .sort((first, second) => second.titleMatches - first.titleMatches)[0]?.page;
+                        const imageInfo = match?.imageinfo?.[0];
+                        if (!imageInfo?.thumburl || !imageInfo.descriptionurl) {
+                            status.textContent = "No matching photo could be verified.";
+                            return;
+                        }
+
+                        image.addEventListener("load", () => {
+                            status.hidden = true;
+                            image.hidden = false;
+                        }, { once: true });
+                        image.addEventListener("error", () => {
+                            image.hidden = true;
+                            status.textContent = "The matching photo could not be loaded.";
+                        }, { once: true });
+                        image.hidden = false;
+                        image.src = imageInfo.thumburl;
+
+                        const fileLink = document.createElement("a");
+                        fileLink.href = imageInfo.descriptionurl;
+                        fileLink.target = "_blank";
+                        fileLink.rel = "noopener noreferrer";
+                        fileLink.textContent = "Wikimedia Commons photo";
+
+                        const attribution = imageInfo.extmetadata?.Artist?.value
+                            ?.replace(/<[^>]*>/g, "")
+                            .trim();
+                        const licenseName = imageInfo.extmetadata?.LicenseShortName?.value;
+                        const licenseUrl = imageInfo.extmetadata?.LicenseUrl?.value;
+                        credit.append("Photo: ", fileLink);
+                        if (attribution) credit.append(` · ${attribution}`);
+                        if (licenseName) {
+                            credit.append(" · ");
+                            if (licenseUrl) {
+                                const licenseLink = document.createElement("a");
+                                licenseLink.href = licenseUrl;
+                                licenseLink.target = "_blank";
+                                licenseLink.rel = "noopener noreferrer";
+                                licenseLink.textContent = licenseName;
+                                credit.append(licenseLink);
+                            } else {
+                                credit.append(licenseName);
+                            }
+                        }
+                        credit.hidden = false;
                     })
-                    .catch(() => {
-                        image.src = bannerImage;
+                    .catch((error) => {
+                        status.textContent = "A matching photo is temporarily unavailable.";
+                        console.error(`Could not load photo for ${attraction} in ${region.name}.`, error);
                     });
             });
         };
