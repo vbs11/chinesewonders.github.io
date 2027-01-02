@@ -164,7 +164,7 @@ a { color: inherit; }
 .hero-ornament {
     position: absolute;
     top: 50%;
-    right: 12%;
+    right: 6%;
     width: 340px;
     height: 340px;
     transform: translateY(-50%);
@@ -748,9 +748,12 @@ a { color: inherit; }
     .main-nav { gap: 16px; }
     .header-button { padding: 0 12px; }
     .region-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .hero-ornament { right: 5%; opacity: .75; }
     .detail-hero { padding-right: 7vw; padding-left: 7vw; }
     .detail-content { padding-right: 7vw; padding-left: 7vw; }
+}
+
+@media (min-width: 721px) and (max-width: 1200px) {
+    .hero-ornament { display: none; }
 }
 
 @media (max-width: 720px) {
