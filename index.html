@@ -32,8 +32,11 @@
     </header>
 
     <main>
-        <section class="hero" aria-labelledby="hero-title">
-            <img class="hero-image" src="https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&amp;fit=crop&amp;w=2200&amp;q=85" alt="The Great Wall winding across green mountain ridges">
+        <section class="hero" aria-labelledby="hero-title" aria-label="Featured destinations" aria-roledescription="carousel">
+            <img class="hero-image is-active" src="https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&amp;fit=crop&amp;w=2200&amp;q=85" alt="The Great Wall winding across green mountain ridges" aria-hidden="false">
+            <img class="hero-image" src="https://images.unsplash.com/photo-1547981609-4b6bfe67ca0b?auto=format&amp;fit=crop&amp;w=2200&amp;q=85" alt="Traditional palace halls in Beijing's Forbidden City" aria-hidden="true" loading="lazy">
+            <img class="hero-image" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Huangshan_pic_4.jpg/1920px-Huangshan_pic_4.jpg" alt="Clouds drifting across the peaks of Huangshan" aria-hidden="true" loading="lazy">
+            <img class="hero-image" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/202308_Hongya_Cave_at_night_from_Qiansimen_Bridge.jpg/1920px-202308_Hongya_Cave_at_night_from_Qiansimen_Bridge.jpg" alt="Hongya Cave illuminated at night in Chongqing" aria-hidden="true" loading="lazy">
             <div class="hero-shade"></div>
             <div class="hero-content">
                 <p class="eyebrow"><span></span> A journey through the extraordinary</p>
@@ -41,8 +44,20 @@
                 <p class="hero-description">From ancient pathways to landscapes beyond imagination, discover the many stories of China.</p>
                 <a class="hero-button" href="#wonders">Discover the wonders <span aria-hidden="true">↓</span></a>
             </div>
-            <div class="hero-location"><span class="location-dot"></span> The Great Wall · Northern China</div>
-            <div class="hero-counter"><strong>01</strong><span> / 04</span></div>
+            <div class="hero-location"><span class="location-dot"></span><span class="hero-location-text">The Great Wall · Northern China</span></div>
+            <p class="hero-photo-credit">Photo: <a class="hero-photo-source" href="https://unsplash.com/" target="_blank" rel="noopener noreferrer">Unsplash</a> · <a class="hero-photo-license" href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash License</a></p>
+            <div class="hero-carousel-controls">
+                <button class="hero-carousel-arrow" type="button" data-hero-previous aria-label="Previous featured destination">←</button>
+                <div class="hero-pagination" role="group" aria-label="Choose a featured destination">
+                    <button class="hero-pagination-dot" type="button" aria-label="Show slide 1: The Great Wall" aria-pressed="true"></button>
+                    <button class="hero-pagination-dot" type="button" aria-label="Show slide 2: The Forbidden City" aria-pressed="false"></button>
+                    <button class="hero-pagination-dot" type="button" aria-label="Show slide 3: Huangshan" aria-pressed="false"></button>
+                    <button class="hero-pagination-dot" type="button" aria-label="Show slide 4: Hongya Cave" aria-pressed="false"></button>
+                </div>
+                <div class="hero-counter" aria-live="polite" aria-label="Slide 1 of 4"><strong>01</strong><span> / 04</span></div>
+                <button class="hero-carousel-arrow" type="button" data-hero-next aria-label="Next featured destination">→</button>
+                <button class="hero-carousel-arrow" type="button" data-hero-rotation aria-label="Pause automatic slide rotation">Ⅱ</button>
+            </div>
         </section>
 
         <section class="intro section-wrap" id="about">
@@ -105,8 +120,18 @@
                         <span class="round-arrow" aria-hidden="true">↗</span>
                     </span>
                 </a>
+
+                <a class="destination-card destination-huangshan" href="wonders/anhui.html">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Huangshan_pic_4.jpg/1920px-Huangshan_pic_4.jpg" alt="Clouds drifting across the Huangshan mountain peaks" loading="lazy">
+                    <span class="card-shade"></span>
+                    <span class="destination-number">05 / MOUNTAIN LANDSCAPE</span>
+                    <span class="destination-info">
+                        <span><strong>Huangshan</strong><small>Anhui Province</small></span>
+                        <span class="round-arrow" aria-hidden="true">↗</span>
+                    </span>
+                </a>
             </div>
-            <p class="image-note">Destination photography is illustrative.</p>
+            <p class="image-note">Other destination photography is illustrative. Huangshan photo: <a href="https://commons.wikimedia.org/wiki/File:Huangshan_pic_4.jpg" target="_blank" rel="noopener noreferrer">Chi King / Wikimedia Commons</a> (<a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>).</p>
         </section>
 
         <section class="experience" id="experiences">
