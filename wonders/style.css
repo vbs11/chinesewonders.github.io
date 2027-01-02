@@ -341,7 +341,7 @@ a { color: inherit; }
 .card-top,
 .card-bottom { position: relative; z-index: 1; width: 100%; }
 
-.card-top { display: flex; min-height: 40px; align-items: center; justify-content: space-between; gap: 10px; }
+.card-top { position: absolute; top: 18px; right: 18px; left: 18px; display: flex; width: auto; min-height: 40px; align-items: center; justify-content: space-between; gap: 10px; }
 
 .region-type {
     color: #758279;
@@ -373,7 +373,7 @@ a { color: inherit; }
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-top: 26px;
+    margin-top: 67px;
     color: var(--green);
     font-size: 11px;
     font-weight: 700;
@@ -800,6 +800,7 @@ a { color: inherit; }
     .filter-button { padding: 0 8px; }
     .region-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .region-card { min-height: 164px; padding: 14px; }
+    .card-top { top: 14px; right: 14px; left: 14px; }
     .region-card h3 { font-size: 15px; }
     .travel-note { margin: 0 20px 55px; padding: 18px; align-items: flex-start; }
     .detail-header .main-nav { justify-content: initial; }
